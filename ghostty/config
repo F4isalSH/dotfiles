@@ -1,0 +1,27 @@
+# Ghostty terminal config. Reference: https://ghostty.org/docs/config
+# Reload without restarting: Cmd+Shift+, (macOS) / Ctrl+Shift+, (Linux)
+
+# Font (needs Hack Nerd Font installed)
+font-family = Hack Nerd Font Mono
+font-size = 12
+
+# Colors (Catppuccin Mocha background/foreground/cursor)
+background = 1e1e2e
+foreground = cdd6f4
+cursor-color = f5c2e7
+cursor-text = 1e1e2e
+
+# Window
+window-padding-x = 8
+window-padding-y = 8
+maximize = true
+
+# Selecting text copies it to the system clipboard
+copy-on-select = clipboard
+
+# Shift+Enter sends a newline without submitting (e.g. in Claude Code)
+keybind = shift+enter=text:\x1b\r
+
+# PageUp/PageDown scroll the terminal's history
+keybind = page_up=scroll_page_up
+keybind = page_down=scroll_page_down

@@ -35,11 +35,13 @@ for dir in "$DOTFILES_DIR"/*/; do
         echo "removing old symlink: $target"
         rm "$target"
 
-    # If a real folder/file (not a symlink) exists, rename it to .bak
-    # so nothing is lost.
+    # If a real folder/file (not a symlink) exists, rename it to a
+    # timestamped .bak so nothing is lost. The timestamp keeps an existing
+    # backup from being overwritten (or, for folders, nested inside).
     elif [ -e "$target" ]; then
-        echo "backing up existing $target -> ${target}.bak"
-        mv "$target" "${target}.bak"
+        backup="${target}.bak.$(date +%Y%m%d-%H%M%S)"
+        echo "backing up existing $target -> $backup"
+        mv "$target" "$backup"
     fi
 
     # Create a symbolic link: target -> dotfiles folder.

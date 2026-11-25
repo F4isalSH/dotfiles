@@ -1,0 +1,7 @@
+# macOS Finder metadata
+.DS_Store
+
+# Backups and editor leftovers
+*.bak
+*.swp
+*~

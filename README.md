@@ -133,8 +133,14 @@ Neovim is a *modal* editor: keys do different things depending on the mode.
 | Quit without saving | `Space` `q` `q` |
 | Undo / redo | `u` / `Ctrl-r` |
 
-Move with the arrow keys or `h` `j` `k` `l` (left, down, up, right). For a
-10-minute interactive tutorial, run `:Tutor`.
+Move with the arrow keys or `j` `k` `l` `'` (left, down, up, right).
+
+> **Note:** this config shifts Vim's usual `h` `j` `k` `l` one key to the
+> right, so your hand stays on the home row. `h` takes over what `'` normally
+> does (jump to a mark). Tutorials and `:Tutor` use the standard keys, so
+> translate as you go: their `h`→`j`, `j`→`k`, `k`→`l`, `l`→`'`.
+
+For a 10-minute interactive tutorial, run `:Tutor`.
 
 ### Shortcuts in this config
 
@@ -158,7 +164,7 @@ Move with the arrow keys or `h` `j` `k` `l` (left, down, up, right). For a
 |---|---|
 | `Space w c h` | Split side by side |
 | `Space w c v` | Split top and bottom |
-| `Space w h` / `j` / `k` / `l` | Move to the split left / down / up / right |
+| `Space w j` / `k` / `l` / `'` | Move to the split left / down / up / right |
 | `Space w q` | Close the current split |
 
 **Terminal and git**

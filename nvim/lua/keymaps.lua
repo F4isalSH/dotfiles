@@ -21,6 +21,13 @@ map("i", "<CR>", function()
 	return pum_selected() and "<C-y>" or "<CR>"
 end, { expr = true, desc = "Accept completion" })
 
+-- Movement shifted one key right: j=left, k=down, l=up, '=right.
+-- h takes over ' (jump to mark). Applies in normal, visual and
+-- operator-pending modes, so counts and operators work: 5k, dl, y', etc.
+for from, to in pairs({ j = "h", k = "j", l = "k", ["'"] = "l", h = "'" }) do
+	map({ "n", "x", "o" }, from, to)
+end
+
 -- Telescope
 local telescope = require("telescope.builtin")
 map("n", "<leader>ff", telescope.find_files, { desc = "Find files" })
@@ -28,10 +35,10 @@ map("n", "<leader>fg", telescope.live_grep, { desc = "Live grep" })
 map("n", "<leader>fb", telescope.buffers, { desc = "Buffers" })
 
 -- Windows: switch
-map("n", "<leader>wh", "<C-w>h", { desc = "Window left" })
-map("n", "<leader>wj", "<C-w>j", { desc = "Window down" })
-map("n", "<leader>wk", "<C-w>k", { desc = "Window up" })
-map("n", "<leader>wl", "<C-w>l", { desc = "Window right" })
+map("n", "<leader>wj", "<C-w>h", { desc = "Window left" })
+map("n", "<leader>wk", "<C-w>j", { desc = "Window down" })
+map("n", "<leader>wl", "<C-w>k", { desc = "Window up" })
+map("n", "<leader>w'", "<C-w>l", { desc = "Window right" })
 
 -- Windows: create
 map("n", "<leader>wch", "<cmd>vsplit<cr>", { desc = "Split horizontal" })

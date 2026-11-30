@@ -1,0 +1,9 @@
+# lazygit config. Reference: https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md
+# Movement shifted one key right to match Neovim: j=left, k=down, l=up, '=right.
+# Arrow keys keep working as usual.
+keybinding:
+  universal:
+    prevBlock-alt: j
+    nextItem-alt: k
+    prevItem-alt: l
+    nextBlock-alt: "'"

@@ -13,21 +13,9 @@ DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 #        ./install.sh ~/mydir   -> links to ~/mydir
 TARGET_DIR="${1:-$HOME/.config}"
 
-# Create the target directory if it doesn't already exist.
-mkdir -p "$TARGET_DIR"
-
-# Loop through every folder inside the dotfiles directory.
-# Each folder (nvim, ghostty, etc.) will become a symlink in the target.
-for dir in "$DOTFILES_DIR"/*/; do
-
-    # Get just the folder name (e.g. "nvim" from "/path/to/dotfiles/nvim/").
-    name="$(basename "$dir")"
-
-    # Skip the .git folder -- that's not a config, it's version control data.
-    [ "$name" = ".git" ] && continue
-
-    # This is where the symlink will be created (e.g. ~/.config/nvim).
-    target="$TARGET_DIR/$name"
+# Create a symlink at $2 pointing to $1.
+link() {
+    local source="$1" target="$2"
 
     # If a symlink already exists at that location, remove it so we can
     # create a fresh one pointing to the current dotfiles.
@@ -44,11 +32,26 @@ for dir in "$DOTFILES_DIR"/*/; do
         mv "$target" "$backup"
     fi
 
-    # Create a symbolic link: target -> dotfiles folder.
-    # This means programs looking at e.g. ~/.config/nvim will actually
-    # read from your dotfiles repo.
-    ln -s "$dir" "$target"
-    echo "linked: $target -> $dir"
+    # Make sure the folder the link goes in exists.
+    mkdir -p "$(dirname "$target")"
+
+    # Create a symbolic link: target -> dotfiles. Programs looking at e.g.
+    # ~/.config/nvim will actually read from your dotfiles repo.
+    ln -s "$source" "$target"
+    echo "linked: $target -> $source"
+}
+
+# Every folder inside the dotfiles directory (nvim, ghostty, etc.) becomes a
+# symlink in the target, e.g. ~/.config/nvim -> dotfiles/nvim.
+for dir in "$DOTFILES_DIR"/*/; do
+    link "$dir" "$TARGET_DIR/$(basename "$dir")"
 done
 
-echo "done! all configs linked to $TARGET_DIR"
+# On macOS, lazygit ignores ~/.config and reads its config from
+# ~/Library/Application Support instead, so link the file there too.
+# Only config.yml is linked, so lazygit's own state.yml stays where it is.
+if [ "$(uname)" = "Darwin" ]; then
+    link "$DOTFILES_DIR/lazygit/config.yml" "$HOME/Library/Application Support/lazygit/config.yml"
+fi
+
+echo "done! all configs linked"

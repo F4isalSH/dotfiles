@@ -31,7 +31,6 @@ vim.pack.add({
 
 -- Theme
 vim.cmd.colorscheme("tokyonight")
-
 -- Mason: installs language servers/tools the same way on macOS and Linux,
 -- and puts its bin dir on PATH.
 require("mason").setup()

@@ -17,7 +17,7 @@ TARGET_DIR="${1:-$HOME/.config}"
 mkdir -p "$TARGET_DIR"
 
 # Loop through every folder inside the dotfiles directory.
-# Each folder (nvim, tmux, alacritty, etc.) will become a symlink in the target.
+# Each folder (nvim, ghostty, etc.) will become a symlink in the target.
 for dir in "$DOTFILES_DIR"/*/; do
 
     # Get just the folder name (e.g. "nvim" from "/path/to/dotfiles/nvim/").

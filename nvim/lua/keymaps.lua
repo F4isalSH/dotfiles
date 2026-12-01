@@ -1,7 +1,7 @@
 local map = vim.keymap.set
 
 -- General
-map("i", "hh", "<Esc>", { desc = "Exit insert mode" })
+map("i", "jj", "<Esc>", { desc = "Exit insert mode" })
 map("t", "hh", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 map("n", "<leader>qq", "<cmd>q!<cr>", { desc = "Quit without saving" })
 map("n", "<leader>ss", "<cmd>w<cr>", { desc = "Save file" })
